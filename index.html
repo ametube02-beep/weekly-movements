@@ -59,12 +59,17 @@ tbody tr:nth-child(even){background:#FAFBFD}
 .stat span{font-size:11px;color:#6B7B8F}
 footer.app{text-align:center;font-size:11px;color:#7C8B9E;padding:14px 10px 24px;line-height:1.7}
 @media print{
- header.app,nav.tabs,.no-print,footer.app{display:none!important}
+ @page{size:A4;margin:12mm}
+ header.app,nav.tabs,.no-print,.stats,#tbl-empty{display:none!important}
  main{margin:0;padding:0;max-width:none}
  .card{border:0;padding:0}
- body{background:#fff;font-size:12px}
- th,td{border:1px solid #999;padding:5px}
+ body{background:#fff;font-size:11px}
+ #tbl-title{font-size:12px;margin:0 0 8px;line-height:1.5}
+ th,td{border:1px solid #666;padding:4px;font-size:10.5px}
+ th{background:#E8EDF4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .tbl-wrap{border:0;overflow:visible}
+ tbody tr:nth-child(even){background:#fff!important}
+ footer.app{display:block;margin-top:10px;font-size:9px;color:#444}
 }
 </style>
 </head>
