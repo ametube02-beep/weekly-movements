@@ -87,6 +87,10 @@ footer.app{text-align:center;font-size:11px;color:#7C8B9E;padding:14px 10px 24px
     <div id="li-err" class="err"></div>
     <button class="btn" style="width:100%;margin-top:14px" id="li-btn">دخول</button>
     <p class="hint" style="text-align:center">أول دخول للمدير محتاج «كود الاستلام» الموجود في ورقة الإعدادات في الشيت.</p>
+    <div id="apk-login" class="hidden" style="text-align:center;margin-top:14px;border-top:1px solid #DCE3EC;padding-top:12px">
+      <a href="weekly-movements-v1.apk" download style="color:#1E3A5F;font-size:14px;font-weight:700;text-decoration:none">ثبّت التطبيق على أندرويد</a>
+      <div class="hint" style="font-size:11px">نفس التطبيق في غلاف قابل للتثبيت — ونفس البيانات في نفس الشيت.</div>
+    </div>
   </div>
 </div>
 
@@ -276,6 +280,10 @@ footer.app{text-align:center;font-size:11px;color:#7C8B9E;padding:14px 10px 24px
   <footer class="app">
     تم التصميم من خلال م: أحمد ياسر — مدخل بيانات محافظة الجيزة<br>
     <span dir="ltr">01100282103 — 01030407763</span>
+    <div id="apk-foot" class="hidden no-print" style="margin-top:8px">
+      <a href="weekly-movements-v1.apk" download style="color:#1E3A5F;font-weight:700;text-decoration:none">ثبّت التطبيق على أندرويد</a>
+      <div style="font-size:10px">نفس التطبيق في غلاف قابل للتثبيت</div>
+    </div>
   </footer>
 </div>
 
@@ -728,6 +736,7 @@ function bind(){
 }
 function boot(){
   bind();
+  if(/android/i.test(navigator.userAgent)){ ['apk-login','apk-foot'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('hidden'); }); }
   S.queue=load(LS.queue,[]);
   if(S.queue.length) updatePill();
   var sess=load(LS.sess,null);
