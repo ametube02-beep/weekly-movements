@@ -317,17 +317,15 @@ function closeModal(){ $('modal-host').innerHTML=''; }
 /* ================= الاتصال بالسيرفر (JSONP) ================= */
 function endpoint(){ return load(LS.ep,'') || ENDPOINT; }
 function api(action,data){
-  return new Promise(function(res,rej){
-    var cb='cb_'+Math.random().toString(36).slice(2);
-    var url=endpoint()+'?action='+encodeURIComponent(action)+'&callback='+cb+'&data='+encodeURIComponent(JSON.stringify(data||{}));
-    var s=document.createElement('script');
-    var done=false;
-    function finish(fn,arg){ if(done) return; done=true; try{ delete window[cb]; }catch(e){} s.remove(); fn(arg); }
-    window[cb]=function(r){ if(r&&r.ok) finish(res,r.data); else finish(rej,new Error((r&&r.error)||'خطأ غير معروف')); };
-    s.onerror=function(){ finish(rej,new Error('تعذر الاتصال بالسيرفر — اتأكد من النت')); };
-    s.src=url;
-    document.head.appendChild(s);
-    setTimeout(function(){ finish(rej,new Error('انتهت مهلة الاتصال بالسيرفر')); },28000);
+  var url=endpoint()+'?action='+encodeURIComponent(action)+'&data='+encodeURIComponent(JSON.stringify(data||{}));
+  return fetch(url,{method:'GET',mode:'cors',cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('السيرفر رجع '+r.status);
+    return r.text();
+  }).then(function(t){
+    var j;
+    try{ j=JSON.parse(t); }catch(e){ throw new Error('رد غير مفهوم من السيرفر'); }
+    if(j&&j.ok) return j.data;
+    throw new Error((j&&j.error)||'خطأ غير معروف');
   });
 }
 
