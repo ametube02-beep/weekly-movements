@@ -427,7 +427,20 @@ function villagesOf(region){
 }
 function testersOf(region){ return S.testers.filter(function(t){ return !region||t['المنطقة']===region; }); }
 
+function applyRoleUi(){
+  var admin=isAdmin();
+  ['data','archive','users','settings'].forEach(function(t){
+    var b=document.querySelector('[data-tab="'+t+'"]');
+    if(b) b.classList.toggle('hidden',!admin);
+  });
+  var act=document.querySelector('#tabs button.active');
+  if(act && act.classList.contains('hidden')){
+    var first=document.querySelector('#tabs button:not(.hidden)');
+    if(first) first.click();
+  }
+}
 function renderAll(){
+  applyRoleUi();
   renderRegions(); renderForm(); renderTable(); renderDars(); renderArchive(); renderUsers(); renderSyncInfo();
   if($('set-endpoint')) $('set-endpoint').value=endpoint();
 }
@@ -695,6 +708,9 @@ function bind(){
   $('imp-files').onchange=function(){ if(this.files.length) readImportFiles(this.files); };
   $('arch-preview').onclick=archPreview;
   $('u-save').onclick=saveUser;
+  $('net-pill').style.cursor='pointer';
+  $('net-pill').title='اضغط للمزامنة';
+  $('net-pill').onclick=function(){ refresh().then(flushQueue).then(refresh).then(function(){ toast('تمت المزامنة','ok'); }).catch(function(){ toast('لسه مفيش نت','warn'); }); };
   $('btn-sync').onclick=function(){ refresh().then(flushQueue).then(refresh).then(function(){ toast('تمت المزامنة','ok'); }).catch(function(){ toast('لسه مفيش نت','warn'); }); };
   $('btn-backup').onclick=backupJSON;
   $('btn-audit').onclick=showAudit;
