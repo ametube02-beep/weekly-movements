@@ -371,13 +371,12 @@ function setOnline(on){
   if(!on){ p.className='pill off'; p.textContent='حفظ محلي'; }
   else if(pendingCount()){ p.className='pill wait'; p.textContent='في انتظار المزامنة ('+pendingCount()+')'; }
   else { p.className='pill on'; p.textContent='متصل'; }
-  renderSyncInfo();
+  if($('set-sync')) renderSyncInfo();
 }
 function renderSyncInfo(){
   if(!$('set-sync')) return;
   $('set-sync').textContent = (S.online?'متصل بالسيرفر':'غير متصل — التعديلات بتتحفظ محلياً') + (pendingCount()?(' — '+pendingCount()+' عملية في الانتظار'):' — مفيش حاجة في الانتظار');
   $('set-queue').textContent = pendingCount()? 'العمليات المعلقة هترفع أول ما النت يرجع أو لما تدوس مزامنة الآن.' : '';
-  if($('net-pill')) setOnline(S.online);
 }
 
 /* ================= الدخول ================= */
