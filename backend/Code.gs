@@ -69,6 +69,23 @@ function readToken_(token) {
 }
 
 /* ============ sheet io ============ */
+
+var TEXT_COLS = { 'هاتف المختبر': 1, 'هاتف صاحب الدار': 1, 'رقم الهاتف': 1 };
+var DATE_COLS = { 'التاريخ': 1, 'آخر تاريخ اختبار': 1, 'تاريخ الأرشفة': 1 };
+function cellOut_(h, v) {
+  if (v instanceof Date) {
+    if (h === 'وقت التسجيل') return Utilities.formatDate(v, 'Africa/Cairo', "yyyy-MM-dd'T'HH:mm:ss");
+    return Utilities.formatDate(v, 'Africa/Cairo', 'yyyy-MM-dd');
+  }
+  if (TEXT_COLS[h] && typeof v === 'number') return String(v);
+  return v;
+}
+function cellIn_(h, v) {
+  if (v == null) return '';
+  if (TEXT_COLS[h] && String(v).trim() !== '') return "'" + String(v).trim();
+  return v;
+}
+
 function tabKey_(name) {
   if (HEADERS[name]) return name;
   for (var k in TABS) { if (TABS[k] === name) return k; }
@@ -93,7 +110,7 @@ function readAll_(name) {
   var head = HEADERS[name];
   return values.map(function (row, i) {
     var o = { _row: i + 2 };
-    for (var c = 0; c < head.length; c++) o[head[c]] = row[c];
+    for (var c = 0; c < head.length; c++) o[head[c]] = cellOut_(head[c], row[c]);
     return o;
   });
 }
@@ -101,7 +118,7 @@ function appendRow_(name, obj) {
   name = tabKey_(name);
   var sh = tab_(name);
   var head = HEADERS[name];
-  var row = head.map(function (h) { return obj[h] == null ? '' : obj[h]; });
+  var row = head.map(function (h) { return cellIn_(h, obj[h]); });
   sh.appendRow(row);
   return sh.getLastRow();
 }
@@ -109,7 +126,7 @@ function writeRow_(name, rowIndex, obj) {
   name = tabKey_(name);
   var sh = tab_(name);
   var head = HEADERS[name];
-  var row = head.map(function (h) { return obj[h] == null ? '' : obj[h]; });
+  var row = head.map(function (h) { return cellIn_(h, obj[h]); });
   sh.getRange(rowIndex, 1, 1, head.length).setValues([row]);
 }
 function deleteRow_(name, rowIndex) {
