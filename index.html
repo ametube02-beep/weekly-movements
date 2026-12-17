@@ -341,7 +341,7 @@ function restoreCache(){
   var c=load(LS.cache,null);
   if(c){ S.movs=c.movements||[]; S.dars=c.dars||[]; S.testers=c.testers||[]; S.settings=c.settings||S.settings; S.users=c.users||[]; }
 }
-function queueSave(q){ store(LS.queue,q); S.queue=q; renderSyncInfo(); }
+function queueSave(q){ store(LS.queue,q); S.queue=q; updatePill(); renderSyncInfo(); }
 function pendingCount(){ return S.queue.length; }
 
 function refresh(){
@@ -365,12 +365,15 @@ function flushQueue(){
     if(fails.length) toast('فيه '+fails.length+' تحرك محتاج مراجعة','warn');
   });
 }
-function setOnline(on){
-  S.online=on;
-  var p=$('net-pill');
-  if(!on){ p.className='pill off'; p.textContent='حفظ محلي'; }
+function updatePill(){
+  var p=$('net-pill'); if(!p) return;
+  if(!S.online){ p.className='pill off'; p.textContent='حفظ محلي'; }
   else if(pendingCount()){ p.className='pill wait'; p.textContent='في انتظار المزامنة ('+pendingCount()+')'; }
   else { p.className='pill on'; p.textContent='متصل'; }
+}
+function setOnline(on){
+  S.online=on;
+  updatePill();
   if($('set-sync')) renderSyncInfo();
 }
 function renderSyncInfo(){
@@ -720,6 +723,8 @@ function bind(){
 }
 function boot(){
   bind();
+  S.queue=load(LS.queue,[]);
+  if(S.queue.length) updatePill();
   var sess=load(LS.sess,null);
   if(sess&&sess.token){ S.token=sess.token; S.user=sess.user; restoreCache(); show('app'); renderAll(); setOnline(navigator.onLine); refresh().then(function(){ return flushQueue(); }).then(refresh).catch(function(){ toast('شغال أوفلاين','warn'); }); }
   else show('scr-login');
