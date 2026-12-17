@@ -69,8 +69,14 @@ function readToken_(token) {
 }
 
 /* ============ sheet io ============ */
+function tabKey_(name) {
+  if (HEADERS[name]) return name;
+  for (var k in TABS) { if (TABS[k] === name) return k; }
+  return name;
+}
 function tab_(name) {
-  var sh = ss_().getSheetByName(name);
+  name = tabKey_(name);
+  var sh = ss_().getSheetByName(TABS[name]);
   if (!sh) { sh = ss_().insertSheet(name); }
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, HEADERS[name].length).setValues([HEADERS[name]]).setFontWeight('bold');
@@ -79,6 +85,7 @@ function tab_(name) {
   return sh;
 }
 function readAll_(name) {
+  name = tabKey_(name);
   var sh = tab_(name);
   var last = sh.getLastRow();
   if (last < 2) return [];
@@ -91,6 +98,7 @@ function readAll_(name) {
   });
 }
 function appendRow_(name, obj) {
+  name = tabKey_(name);
   var sh = tab_(name);
   var head = HEADERS[name];
   var row = head.map(function (h) { return obj[h] == null ? '' : obj[h]; });
@@ -98,13 +106,14 @@ function appendRow_(name, obj) {
   return sh.getLastRow();
 }
 function writeRow_(name, rowIndex, obj) {
+  name = tabKey_(name);
   var sh = tab_(name);
   var head = HEADERS[name];
   var row = head.map(function (h) { return obj[h] == null ? '' : obj[h]; });
   sh.getRange(rowIndex, 1, 1, head.length).setValues([row]);
 }
 function deleteRow_(name, rowIndex) {
-  tab_(name).deleteRow(rowIndex);
+  tab_(tabKey_(name)).deleteRow(rowIndex);
 }
 function findById_(name, id) {
   var rows = readAll_(name);
