@@ -72,8 +72,10 @@ function readToken_(token) {
 
 var TEXT_COLS = { 'هاتف المختبر': 1, 'هاتف صاحب الدار': 1, 'رقم الهاتف': 1 };
 var DATE_COLS = { 'التاريخ': 1, 'آخر تاريخ اختبار': 1, 'تاريخ الأرشفة': 1 };
+var TIME_COLS = { 'من': 1, 'إلى': 1 };
 function cellOut_(h, v) {
   if (v instanceof Date) {
+    if (TIME_COLS[h]) return Utilities.formatDate(v, 'Africa/Cairo', 'HH:mm');
     if (h === 'وقت التسجيل') return Utilities.formatDate(v, 'Africa/Cairo', "yyyy-MM-dd'T'HH:mm:ss");
     return Utilities.formatDate(v, 'Africa/Cairo', 'yyyy-MM-dd');
   }
@@ -82,7 +84,7 @@ function cellOut_(h, v) {
 }
 function cellIn_(h, v) {
   if (v == null) return '';
-  if (TEXT_COLS[h] && String(v).trim() !== '') return "'" + String(v).trim();
+  if ((TEXT_COLS[h] || TIME_COLS[h]) && String(v).trim() !== '') return "'" + String(v).trim();
   return v;
 }
 
