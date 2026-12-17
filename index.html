@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>التحركات الاسبوعية للجنة الاختبارات — الجيزة</title>
+<meta name="theme-color" content="#1E3A5F">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A5F;--navy2:#2B4F7E;--bg:#F4F6F9;--line:#DCE3EC;--ok:#1E8E5A;--warn:#C0392B;--amber:#B7791F;--txt:#16202E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+header.app{background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30}
+header.app h1{font-size:15px;margin:0;font-weight:600;line-height:1.35}
+header.app .sub{font-size:11px;opacity:.75}
+.spacer{flex:1}
+.pill{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.15);white-space:nowrap}
+.pill.on{background:#1E8E5A}.pill.off{background:#B7791F}.pill.wait{background:#8E44AD}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.tabs button{flex:0 0 auto;border:0;background:none;padding:12px 14px;font-family:inherit;font-size:13px;color:#5A6B80;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
+nav.tabs button.active{color:var(--navy);border-bottom-color:var(--navy)}
+main{padding:14px;max-width:1100px;margin:0 auto 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--navy)}
+label{display:block;font-size:12px;color:#5A6B80;margin:8px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff;min-height:48px}
+textarea{min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid #9DB8D8;border-color:var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1 1 140px}
+button.btn{border:0;border-radius:10px;padding:13px 16px;font-family:inherit;font-size:15px;font-weight:700;background:var(--navy);color:#fff;min-height:48px;cursor:pointer}
+button.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+button.btn.ok{background:var(--ok)}button.btn.warn{background:var(--warn)}button.btn.sm{padding:8px 10px;font-size:12px;min-height:36px;border-radius:8px}
+button.btn[disabled]{opacity:.5}
+.hint{font-size:12px;color:#6B7B8F;margin-top:6px}
+.err{color:var(--warn);font-size:13px;margin-top:8px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th{background:#EEF2F7;font-weight:700;font-size:12px;color:var(--navy)}
+tbody tr:nth-child(even){background:#FAFBFD}
+.tbl-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.empty{padding:22px;text-align:center;color:#7C8B9E;font-size:13px}
+.modal-bg{position:fixed;inset:0;background:rgba(16,28,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal{background:#fff;border-radius:16px;padding:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.toasts{position:fixed;bottom:14px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:80;pointer-events:none}
+.toast{background:#16202E;color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:92vw}
+.toast.ok{background:var(--ok)}.toast.err{background:var(--warn)}.toast.warn{background:var(--amber)}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(160deg,#1E3A5F,#2B4F7E 60%,#37628F)}
+.login{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:400px}
+.login h1{font-size:17px;margin:0 0 4px;color:var(--navy);text-align:center}
+.login p.s{font-size:12px;color:#6B7B8F;text-align:center;margin:0 0 16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stat{flex:1 1 90px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--navy)}
+.stat span{font-size:11px;color:#6B7B8F}
+footer.app{text-align:center;font-size:11px;color:#7C8B9E;padding:14px 10px 24px;line-height:1.7}
+@media print{
+ header.app,nav.tabs,.no-print,footer.app{display:none!important}
+ main{margin:0;padding:0;max-width:none}
+ .card{border:0;padding:0}
+ body{background:#fff;font-size:12px}
+ th,td{border:1px solid #999;padding:5px}
+ .tbl-wrap{border:0;overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ شاشة الدخول ============ -->
+<div id="scr-login" class="login-wrap">
+  <div class="login">
+    <h1>التحركات الاسبوعية للجنة الاختبارات</h1>
+    <p class="s">محافظة الجيزة — العياط والبدرشين</p>
+    <label for="li-user">اسم المستخدم</label>
+    <input id="li-user" autocomplete="username" placeholder="admin">
+    <label for="li-pass">كلمة المرور</label>
+    <input id="li-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="li-err" class="err"></div>
+    <button class="btn" style="width:100%;margin-top:14px" id="li-btn">دخول</button>
+    <p class="hint" style="text-align:center">أول دخول للمدير محتاج «كود الاستلام» الموجود في ورقة الإعدادات في الشيت.</p>
+  </div>
+</div>
+
+<!-- ============ شاشة تغيير كلمة المرور ============ -->
+<div id="scr-chpass" class="login-wrap hidden">
+  <div class="login">
+    <h1>تغيير كلمة المرور</h1>
+    <p class="s">لازم تغيّر كلمة المرور قبل ما تكمل</p>
+    <label for="cp-old">كلمة المرور الحالية</label>
+    <input id="cp-old" type="password">
+    <label for="cp-new">كلمة المرور الجديدة (8 خانات على الأقل)</label>
+    <input id="cp-new" type="password">
+    <label for="cp-code">كود الاستلام (للمدير أول مرة فقط)</label>
+    <input id="cp-code" placeholder="اختياري">
+    <div id="cp-err" class="err"></div>
+    <button class="btn" style="width:100%;margin-top:14px" id="cp-btn">حفظ كلمة المرور</button>
+  </div>
+</div>
+
+<!-- ============ التطبيق ============ -->
+<div id="app" class="hidden">
+  <header class="app">
+    <div>
+      <h1>التحركات الاسبوعية للجنة الاختبارات</h1>
+      <div class="sub">محافظة الجيزة — المناطق: العياط والبدرشين</div>
+    </div>
+    <div class="spacer"></div>
+    <span id="net-pill" class="pill">متصل</span>
+    <button class="btn ghost sm" id="btn-logout" style="background:rgba(255,255,255,.15);color:#fff;border:0">خروج</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="add" class="active">تسجيل تحرك</button>
+    <button data-tab="table">جدول التحركات</button>
+    <button data-tab="data">قاعدة البيانات</button>
+    <button data-tab="archive">الأرشيف</button>
+    <button data-tab="users">المستخدمون</button>
+    <button data-tab="settings">الإعدادات</button>
+  </nav>
+
+  <main>
+    <!-- تسجيل تحرك -->
+    <section id="tab-add">
+      <div class="card">
+        <h2>بيانات التحرك</h2>
+        <div class="row">
+          <div><label for="mv-date">التاريخ</label><input id="mv-date" type="date"></div>
+          <div><label for="mv-day">اليوم</label><select id="mv-day"></select></div>
+        </div>
+        <div class="row">
+          <div><label for="mv-month">الشهر</label><select id="mv-month"></select></div>
+          <div><label for="mv-week">الأسبوع</label><select id="mv-week"></select></div>
+        </div>
+        <label for="mv-tester">المختبر</label>
+        <select id="mv-tester"></select>
+        <div class="hint" id="mv-tester-phone">—</div>
+        <label for="mv-region">المنطقة</label>
+        <select id="mv-region"></select>
+        <label for="mv-village">القرية</label>
+        <select id="mv-village"></select>
+        <label for="mv-dar">الدار</label>
+        <select id="mv-dar"></select>
+        <div class="hint" id="mv-dar-info">—</div>
+        <div class="row">
+          <div><label for="mv-from">من</label><input id="mv-from" type="time"></div>
+          <div><label for="mv-to">إلى</label><input id="mv-to" type="time"></div>
+        </div>
+        <label for="mv-notes">ملاحظات</label>
+        <textarea id="mv-notes" placeholder="اختياري"></textarea>
+        <div id="mv-warn" class="err"></div>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn ok" id="mv-save" style="width:100%">حفظ التحرك</button></div>
+          <div><button class="btn ghost" id="mv-wa" style="width:100%">واتساب للمختبر</button></div>
+        </div>
+        <div class="hint">لو فيه تعارض في الميعاد أو الدار، الحفظ بيتوقف وبيظهر تحذير. المدير بس يقدر يكمل.</div>
+      </div>
+    </section>
+
+    <!-- الجدول -->
+    <section id="tab-table" class="hidden">
+      <div class="stats" id="tbl-stats"></div>
+      <div class="card no-print">
+        <div class="row">
+          <div><label for="f-date">فلترة بالتاريخ</label><input id="f-date" type="date"></div>
+          <div><label for="f-q">بحث بالاسم</label><input id="f-q" placeholder="اسم الدار أو المختبر"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><button class="btn ghost" id="f-clear" style="width:100%">مسح الفلتر</button></div>
+          <div><button class="btn" id="btn-print" style="width:100%">طباعة A4</button></div>
+          <div><button class="btn ghost" id="btn-export" style="width:100%">تصدير Excel</button></div>
+        </div>
+      </div>
+      <h2 id="tbl-title" style="font-size:14px;text-align:center;margin:6px 0 10px;color:var(--navy)"></h2>
+      <div class="tbl-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+      <div class="empty hidden" id="tbl-empty">مفيش تحركات مسجلة لسه</div>
+    </section>
+
+    <!-- قاعدة البيانات -->
+    <section id="tab-data" class="hidden">
+      <div class="card">
+        <h2>إضافة دار</h2>
+        <div class="row">
+          <div><label for="d-name">اسم الدار</label><input id="d-name"></div>
+          <div><label for="d-owner">اسم صاحب الدار</label><input id="d-owner"></div>
+        </div>
+        <div class="row">
+          <div><label for="d-phone">رقم هاتف صاحب الدار</label><input id="d-phone" inputmode="tel"></div>
+          <div><label for="d-students">عدد الطلاب</label><input id="d-students" type="number" min="0"></div>
+        </div>
+        <div class="row">
+          <div><label for="d-region">المنطقة</label><select id="d-region"></select></div>
+          <div><label for="d-village">القرية</label><input id="d-village"></div>
+        </div>
+        <label for="d-addr">العنوان التفصيلي</label>
+        <input id="d-addr">
+        <button class="btn ok" id="d-save" style="width:100%;margin-top:12px">حفظ الدار</button>
+      </div>
+      <div class="card">
+        <h2>استيراد من إكسل</h2>
+        <input type="file" id="imp-files" accept=".xlsx,.xls" multiple>
+        <div class="hint">القراءة من الصف الثالث: B اسم صاحب الدار، D رقم الهاتف، G القرية، Q عدد الطلاب. بتظهر معاينة قبل الدمج.</div>
+        <div id="imp-report" class="hint"></div>
+      </div>
+      <h2 style="font-size:14px;color:var(--navy)">الدور المسجلة</h2>
+      <div class="tbl-wrap"><table id="dar-tbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- الأرشيف -->
+    <section id="tab-archive" class="hidden">
+      <div class="card">
+        <h2>الأرشيف التلقائي</h2>
+        <p class="hint" id="arch-desc"></p>
+        <button class="btn ghost" id="arch-preview">عرض تقرير قبل النقل</button>
+        <div id="arch-list" class="hint"></div>
+      </div>
+      <div class="tbl-wrap"><table id="arch-tbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- المستخدمون -->
+    <section id="tab-users" class="hidden">
+      <div class="card">
+        <h2>إضافة / تعديل حساب</h2>
+        <div class="row">
+          <div><label for="u-user">اسم المستخدم</label><input id="u-user"></div>
+          <div><label for="u-name">الاسم</label><input id="u-name"></div>
+        </div>
+        <div class="row">
+          <div><label for="u-role">الدور</label><select id="u-role"><option value="region">مسئول منطقة</option><option value="admin">مدير النظام</option><option value="viewer">مشاهد</option></select></div>
+          <div><label for="u-region">المنطقة</label><select id="u-region"></select></div>
+        </div>
+        <label for="u-pass">كلمة المرور (8 خانات على الأقل)</label>
+        <input id="u-pass" type="password">
+        <button class="btn ok" id="u-save" style="width:100%;margin-top:12px">حفظ الحساب</button>
+        <div id="u-msg" class="hint"></div>
+      </div>
+      <div class="tbl-wrap"><table id="usr-tbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h2>المزامنة</h2>
+        <div class="hint" id="set-sync">—</div>
+        <button class="btn" id="btn-sync" style="width:100%;margin-top:10px">مزامنة الآن</button>
+        <div class="hint" id="set-queue"></div>
+      </div>
+      <div class="card">
+        <h2>رابط الخدمة (Endpoint)</h2>
+        <input id="set-endpoint">
+        <button class="btn ghost" id="set-endpoint-save" style="width:100%;margin-top:10px">حفظ الرابط</button>
+      </div>
+      <div class="card">
+        <h2>نسخة احتياطية</h2>
+        <div class="row">
+          <div><button class="btn ghost" id="btn-backup" style="width:100%">تنزيل JSON</button></div>
+          <div><button class="btn ghost" id="btn-audit" style="width:100%">سجل التدقيق</button></div>
+        </div>
+        <div id="audit-box" class="hint"></div>
+      </div>
+      <div class="card">
+        <h2>عن التطبيق</h2>
+        <div class="hint">النسخة 1.0 — البيانات محفوظة في شيت المدير على Google، والتطبيق بيشتغل أوفلاين ويرفع أول ما النت يرجع.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app">
+    تم التصميم من خلال م: أحمد ياسر — مدخل بيانات محافظة الجيزة<br>
+    <span dir="ltr">01100282103 — 01030407763</span>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div id="modal-host"></div>
+
+<script src="xlsx.full.min.js"></script>
+<script>
+/* ================= الإعدادات العامة ================= */
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx4ZUjQYTelIj8PEPHUYXcLpo1QzbFpb1W5KYGAO2HsOlwDBObh6mjita-TYX0uVyPIeA/exec';
+var LS = { sess:'hkm_sess_v1', cache:'hkm_cache_v1', queue:'hkm_queue_v1', ep:'hkm_ep_v1' };
+var S = { token:'', user:null, movs:[], dars:[], testers:[], settings:{regions:['العياط','البدرشين'],archiveDays:14,autoArchive:true}, users:[], audit:[], queue:[], online:true, busy:false };
+var DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WEEKS = ['الأسبوع الأول','الأسبوع الثاني','الأسبوع الثالث','الأسبوع الرابع','الأسبوع الخامس'];
+
+/* ================= أدوات ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg,kind){ var d=document.createElement('div'); d.className='toast '+(kind||''); d.textContent=msg; $('toasts').appendChild(d); setTimeout(function(){ d.style.opacity='0'; d.style.transition='.3s'; setTimeout(function(){ d.remove(); },320); },2800); }
+function store(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function uuid(){ return 'c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9); }
+function isoToday(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayName(ds){ var d=new Date(ds+'T00:00:00'); return DAYS[(d.getDay()+1)%7]||''; }
+function weekOf(ds){ var d=new Date(ds+'T00:00:00'); return WEEKS[Math.min(4,Math.floor((d.getDate()-1)/7))]; }
+function monthOf(ds){ var d=new Date(ds+'T00:00:00'); return MONTHS[d.getMonth()]; }
+function setBusy(b){ S.busy=b; }
+
+function modal(title, bodyHtml, buttons){
+  var host=$('modal-host');
+  host.innerHTML='<div class="modal-bg"><div class="modal"><h3>'+esc(title)+'</h3><div id="modal-body">'+bodyHtml+'</div><div class="row" style="margin-top:14px" id="modal-btns"></div></div></div>';
+  var wrap=host.firstChild;
+  buttons.forEach(function(b){
+    var btn=document.createElement('button');
+    btn.className='btn '+(b.cls||'ghost'); btn.textContent=b.label; btn.style.flex='1';
+    btn.onclick=function(){ if(b.fn&&b.fn()===false) return; closeModal(); };
+    $('modal-btns').appendChild(btn);
+  });
+  wrap.addEventListener('click',function(e){ if(e.target===wrap) closeModal(); });
+}
+function closeModal(){ $('modal-host').innerHTML=''; }
+
+/* ================= الاتصال بالسيرفر (JSONP) ================= */
+function endpoint(){ return load(LS.ep,'') || ENDPOINT; }
+function api(action,data){
+  return new Promise(function(res,rej){
+    var cb='cb_'+Math.random().toString(36).slice(2);
+    var url=endpoint()+'?action='+encodeURIComponent(action)+'&callback='+cb+'&data='+encodeURIComponent(JSON.stringify(data||{}));
+    var s=document.createElement('script');
+    var done=false;
+    function finish(fn,arg){ if(done) return; done=true; try{ delete window[cb]; }catch(e){} s.remove(); fn(arg); }
+    window[cb]=function(r){ if(r&&r.ok) finish(res,r.data); else finish(rej,new Error((r&&r.error)||'خطأ غير معروف')); };
+    s.onerror=function(){ finish(rej,new Error('تعذر الاتصال بالسيرفر — اتأكد من النت')); };
+    s.src=url;
+    document.head.appendChild(s);
+    setTimeout(function(){ finish(rej,new Error('انتهت مهلة الاتصال بالسيرفر')); },28000);
+  });
+}
+
+/* ================= الحالة والكاش ================= */
+function applyState(d){
+  S.movs=d.movements||[]; S.dars=d.dars||[]; S.testers=d.testers||[]; S.settings=d.settings||S.settings;
+  if(d.users) S.users=d.users;
+  if(d.audit) S.audit=d.audit;
+  store(LS.cache,{movements:S.movs,dars:S.dars,testers:S.testers,settings:S.settings,users:S.users,at:Date.now()});
+  renderAll();
+}
+function restoreCache(){
+  var c=load(LS.cache,null);
+  if(c){ S.movs=c.movements||[]; S.dars=c.dars||[]; S.testers=c.testers||[]; S.settings=c.settings||S.settings; S.users=c.users||[]; }
+}
+function queueSave(q){ store(LS.queue,q); S.queue=q; renderSyncInfo(); }
+function pendingCount(){ return S.queue.length; }
+
+function refresh(){
+  return api('state',{token:S.token}).then(function(d){ applyState(d); setOnline(true); return d; })
+    .catch(function(e){ setOnline(false); throw e; });
+}
+function flushQueue(){
+  if(!S.queue.length) return Promise.resolve();
+  var q=S.queue.slice(), okCount=0, fails=[];
+  return q.reduce(function(p,item){
+    return p.then(function(){
+      return api('saveMovement',{token:S.token,clientId:item.clientId,movement:item.movement,force:item.force||false})
+        .then(function(r){
+          if(r.saved||r.duplicate){ okCount++; S.queue=S.queue.filter(function(x){ return x.clientId!==item.clientId; }); queueSave(S.queue); }
+          else { fails.push(r.conflicts||[]); }
+        })
+        .catch(function(e){ fails.push(e.message); });
+    });
+  },Promise.resolve()).then(function(){
+    if(okCount) toast('تم رفع '+okCount+' تحرك للسيرفر','ok');
+    if(fails.length) toast('فيه '+fails.length+' تحرك محتاج مراجعة','warn');
+  });
+}
+function setOnline(on){
+  S.online=on;
+  var p=$('net-pill');
+  if(!on){ p.className='pill off'; p.textContent='حفظ محلي'; }
+  else if(pendingCount()){ p.className='pill wait'; p.textContent='في انتظار المزامنة ('+pendingCount()+')'; }
+  else { p.className='pill on'; p.textContent='متصل'; }
+  renderSyncInfo();
+}
+function renderSyncInfo(){
+  if(!$('set-sync')) return;
+  $('set-sync').textContent = (S.online?'متصل بالسيرفر':'غير متصل — التعديلات بتتحفظ محلياً') + (pendingCount()?(' — '+pendingCount()+' عملية في الانتظار'):' — مفيش حاجة في الانتظار');
+  $('set-queue').textContent = pendingCount()? 'العمليات المعلقة هترفع أول ما النت يرجع أو لما تدوس مزامنة الآن.' : '';
+  if($('net-pill')) setOnline(S.online);
+}
+
+/* ================= الدخول ================= */
+function show(id){ ['scr-login','scr-chpass','app'].forEach(function(x){ $(x).classList.add('hidden'); }); $(id).classList.remove('hidden'); }
+function login(){
+  var u=$('li-user').value.trim(), p=$('li-pass').value;
+  $('li-err').textContent='';
+  if(!u||!p){ $('li-err').textContent='اكتب اسم المستخدم وكلمة المرور'; return; }
+  $('li-btn').disabled=true;
+  api('login',{username:u,password:p}).then(function(d){
+    S.token=d.token; S.user=d.user;
+    store(LS.sess,{token:d.token,user:d.user});
+    $('li-btn').disabled=false;
+    if(d.user.mustChange){ show('scr-chpass'); return; }
+    startApp();
+  }).catch(function(e){ $('li-btn').disabled=false; $('li-err').textContent=e.message; });
+}
+function changePass(){
+  var o=$('cp-old').value, n=$('cp-new').value, c=$('cp-code').value.trim();
+  $('cp-err').textContent='';
+  if(n.length<8){ $('cp-err').textContent='كلمة المرور الجديدة لازم 8 خانات على الأقل'; return; }
+  $('cp-btn').disabled=true;
+  api('changePassword',{token:S.token,oldPassword:o,newPassword:n,code:c}).then(function(d){
+    S.token=d.token; S.user=d.user; store(LS.sess,{token:d.token,user:d.user});
+    $('cp-btn').disabled=false; toast('تم تغيير كلمة المرور','ok'); startApp();
+  }).catch(function(e){ $('cp-btn').disabled=false; $('cp-err').textContent=e.message; });
+}
+function startApp(){
+  show('app');
+  $('btn-logout').classList.toggle('hidden',false);
+  restoreCache(); renderAll(); setOnline(navigator.onLine);
+  refresh().then(function(){ return flushQueue(); }).then(function(){ refresh(); }).catch(function(){ toast('شغال أوفلاين — البيانات المحفوظة محلياً','warn'); });
+}
+function logout(){ S.token=''; S.user=null; store(LS.sess,null); show('scr-login'); }
+</script>
+
+<script>
+/* ================= عناصر مشتركة ================= */
+function opt(v,label,sel){ return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(label)+'</option>'; }
+function regions(){ return (S.settings&&S.settings.regions)||['العياط','البدرشين']; }
+function isAdmin(){ return S.user && S.user.role==='admin'; }
+function myRegion(){ return S.user? (S.user.region||'') : ''; }
+function activeDars(region){
+  return S.dars.filter(function(d){ return d['الحالة']!=='مؤرشفة' && (!region||d['المنطقة']===region); });
+}
+function villagesOf(region){
+  var set={}; activeDars(region).forEach(function(d){ if(d['القرية']) set[d['القرية']]=1; }); return Object.keys(set);
+}
+function testersOf(region){ return S.testers.filter(function(t){ return !region||t['المنطقة']===region; }); }
+
+function renderAll(){
+  renderRegions(); renderForm(); renderTable(); renderDars(); renderArchive(); renderUsers(); renderSyncInfo();
+  if($('set-endpoint')) $('set-endpoint').value=endpoint();
+}
+function renderRegions(){
+  ['mv-region','d-region','u-region'].forEach(function(id){
+    var el=$(id); if(!el) return; var cur=el.value;
+    var list=regions().slice();
+    if(!isAdmin() && myRegion()) list=[myRegion()];
+    el.innerHTML=list.map(function(r){ return opt(r,r,cur===r||(!cur&&r===(myRegion()||list[0]))); }).join('');
+  });
+}
+
+/* ================= شاشة تسجيل التحرك ================= */
+function renderForm(){
+  var reg=$('mv-region').value||myRegion()||regions()[0];
+  $('mv-tester').innerHTML='<option value="">— اختار المختبر —</option>'+testersOf(reg).map(function(t){ return opt(t['الاسم'],t['الاسم']); }).join('');
+  var vs=villagesOf(reg);
+  $('mv-village').innerHTML='<option value="">— كل القرى —</option>'+vs.map(function(v){ return opt(v,v); }).join('');
+  renderDarSelect();
+  $('mv-day').innerHTML=DAYS.map(function(d){ return opt(d,d); }).join('');
+  $('mv-month').innerHTML=MONTHS.map(function(m){ return opt(m,m); }).join('');
+  $('mv-week').innerHTML=WEEKS.map(function(w){ return opt(w,w); }).join('');
+  if(!$('mv-date').value) $('mv-date').value=isoToday();
+  syncDateFields();
+}
+function syncDateFields(){
+  var ds=$('mv-date').value; if(!ds) return;
+  $('mv-day').value=dayName(ds); $('mv-month').value=monthOf(ds); $('mv-week').value=weekOf(ds);
+}
+function renderDarSelect(){
+  var reg=$('mv-region').value||myRegion()||regions()[0];
+  var v=$('mv-village').value;
+  var list=activeDars(reg).filter(function(d){ return !v || d['القرية']===v; });
+  $('mv-dar').innerHTML='<option value="">— اختار الدار —</option>'+list.map(function(d){ return opt(d['اسم الدار'],d['اسم الدار']); }).join('');
+  $('mv-dar-info').textContent='—';
+}
+function onTesterChange(){
+  var t=S.testers.filter(function(x){ return x['الاسم']===$('mv-tester').value; })[0];
+  $('mv-tester-phone').textContent=t? ('هاتف المختبر: '+t['رقم الهاتف']) : '—';
+}
+function onDarChange(){
+  var d=S.dars.filter(function(x){ return x['اسم الدار']===$('mv-dar').value; })[0];
+  if(!d){ $('mv-dar-info').textContent='—'; return; }
+  $('mv-dar-info').textContent='القرية: '+(d['القرية']||'—')+' • صاحب الدار: '+(d['اسم صاحب الدار']||'—')+' • هاتف: '+(d['رقم الهاتف']||'—')+' • طلاب: '+(d['عدد الطلاب']||'0');
+  if(d['القرية']){ $('mv-village').value=d['القرية']; }
+}
+function buildMovement(){
+  var darName=$('mv-dar').value, testerName=$('mv-tester').value;
+  var d=S.dars.filter(function(x){ return x['اسم الدار']===darName; })[0]||{};
+  return {
+    'التاريخ':$('mv-date').value, 'اليوم':$('mv-day').value, 'الشهر':$('mv-month').value, 'الأسبوع':$('mv-week').value,
+    'المختبر':testerName, 'هاتف المختبر':(S.testers.filter(function(x){return x['الاسم']===testerName;})[0]||{})['رقم الهاتف']||'',
+    'الدار':darName, 'معرف_الدار':d['المعرف']||'', 'القرية':d['القرية']||$('mv-village').value||'',
+    'العنوان التفصيلي':d['العنوان التفصيلي']||'', 'هاتف صاحب الدار':d['رقم الهاتف']||'', 'عدد الطلاب':d['عدد الطلاب']||'',
+    'من':$('mv-from').value, 'إلى':$('mv-to').value, 'ملاحظات':$('mv-notes').value.trim(),
+    'المنطقة':$('mv-region').value||myRegion()||regions()[0]
+  };
+}
+function saveMovement(force){
+  var mv=buildMovement();
+  if(!mv['التاريخ']||!mv['المختبر']||!mv['الدار']||!mv['من']||!mv['إلى']){ toast('كمّل التاريخ والمختبر والدار والموعد','err'); return; }
+  $('mv-warn').textContent='';
+  var item={clientId:uuid(), movement:mv, force:!!force, at:Date.now()};
+  if(!S.online){
+    S.queue.push(item); queueSave(S.queue); toast('اتحفظ محلياً — هيرفع مع المزامنة','warn'); resetForm(); return;
+  }
+  setBusy(true);
+  api('saveMovement',{token:S.token,clientId:item.clientId,movement:mv,force:!!force}).then(function(r){
+    setBusy(false);
+    if(r.saved||r.duplicate){ toast('تم حفظ التحرك','ok'); resetForm(); refresh().catch(function(){}); }
+    else if(r.conflicts&&r.conflicts.length){
+      var html='<ul style="padding-right:18px;font-size:13px">'+r.conflicts.map(function(c){ return '<li>'+esc(c.msg)+'</li>'; }).join('')+'</ul>';
+      if(isAdmin()) modal('تحذير تعارض', html+'<div class="hint">تقدر تكمل وتحفظ رغم التعارض بصفتك مدير النظام.</div>',[{label:'إلغاء'},{label:'حفظ رغم التعارض',cls:'warn',fn:function(){ saveMovement(true); }}]);
+      else modal('تعارض — مش مسموح بالحفظ', html+'<div class="hint">كلم مدير النظام قبل ما تحفظ التحرك ده.</div>',[{label:'تمام'}]);
+    } else toast('مش عارف أحفظ التحرك','err');
+  }).catch(function(e){ setBusy(false); S.queue.push(item); queueSave(S.queue); toast('السيرفر مش متاح — اتحفظ محلياً','warn'); });
+}
+function resetForm(){
+  $('mv-notes').value=''; $('mv-from').value=''; $('mv-to').value=''; $('mv-warn').textContent='';
+}
+function whatsappLink(){
+  var mv=buildMovement();
+  if(!mv['المختبر']){ toast('اختار المختبر الأول','err'); return; }
+  var t=S.testers.filter(function(x){ return x['الاسم']===mv['المختبر']; })[0];
+  if(!t||!t['رقم الهاتف']){ toast('مفيش رقم هاتف للمختبر','err'); return; }
+  var phone=String(t['رقم الهاتف']).replace(/[^0-9]/g,'').replace(/^0/,'20');
+  var msg='تحرك لجنة اختبارات محافظة الجيزة\nالدار: '+mv['الدار']+'\nالقرية: '+mv['القرية']+'\nهاتف صاحب الدار: '+mv['هاتف صاحب الدار']+'\nاليوم: '+mv['اليوم']+' '+mv['التاريخ']+'\nالموعد: من '+mv['من']+' إلى '+mv['إلى'];
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ================= جدول التحركات ================= */
+var COLS=['م','اسم المختبر','رقم هاتف المختبر','اسم الدار','عنوان القرية تفصلي','رقم هاتف صاحب الدار','من','الي','ملاحظات'];
+function filteredMovs(){
+  var d=$('f-date').value, q=($('f-q').value||'').trim();
+  return S.movs.filter(function(m){
+    if(d && String(m['التاريخ']).slice(0,10)!==d) return false;
+    if(q && (String(m['الدار'])+' '+String(m['المختبر'])+' '+String(m['القرية'])).indexOf(q)<0) return false;
+    return true;
+  }).sort(function(a,b){ return String(a['التاريخ']).localeCompare(String(b['التاريخ'])); });
+}
+function renderTable(){
+  var rows=filteredMovs();
+  var d=$('f-date').value;
+  var day=d?dayName(d):($('mv-day').value||'');
+  var month=d?monthOf(d):($('mv-month').value||'');
+  var week=d?weekOf(d):($('mv-week').value||'');
+  $('tbl-title').textContent='جدول تحركات اعضاء لجنة اختبارات محافظة ( الجيزة ) ليوم ( '+day+' ) شهر ( '+month+' ) الاسبوع ( '+week+' )';
+  $('tbl').querySelector('thead').innerHTML='<tr>'+COLS.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join('')+'</tr>';
+  $('tbl').querySelector('tbody').innerHTML=rows.map(function(m,i){
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(m['المختبر'])+'</td><td dir="ltr">'+esc(m['هاتف المختبر'])+'</td><td>'+esc(m['الدار'])+'</td><td>'+esc(m['العنوان التفصيلي']||m['القرية'])+'</td><td dir="ltr">'+esc(m['هاتف صاحب الدار'])+'</td><td>'+esc(m['من'])+'</td><td>'+esc(m['إلى'])+'</td><td>'+esc(m['ملاحظات'])+'</td></tr>';
+  }).join('');
+  $('tbl-empty').classList.toggle('hidden',rows.length>0);
+  var dars={}, testers={};
+  S.movs.forEach(function(m){ if(m['الدار'])dars[m['الدار']]=1; if(m['المختبر'])testers[m['المختبر']]=1; });
+  $('tbl-stats').innerHTML='<div class="stat"><b>'+S.movs.length+'</b><span>كل التحركات</span></div><div class="stat"><b>'+Object.keys(dars).length+'</b><span>دور</span></div><div class="stat"><b>'+Object.keys(testers).length+'</b><span>مختبرين</span></div>';
+}
+function exportExcel(){
+  if(typeof XLSX==='undefined'){ toast('مكتبة الإكسل مش محملة — افتح النت مرة واحدة','err'); return; }
+  var rows=filteredMovs().map(function(m,i){ return {'م':i+1,'اسم المختبر':m['المختبر'],'رقم هاتف المختبر':String(m['هاتف المختبر']||''),'اسم الدار':m['الدار'],'عنوان القرية تفصلي':m['العنوان التفصيلي']||m['القرية'],'رقم هاتف صاحب الدار':String(m['هاتف صاحب الدار']||''),'من':m['من'],'الي':m['إلى'],'ملاحظات':m['ملاحظات']}; });
+  var ws=XLSX.utils.json_to_sheet(rows);
+  ws['!cols']=[{wch:5},{wch:20},{wch:16},{wch:24},{wch:28},{wch:16},{wch:8},{wch:8},{wch:20}];
+  var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'التحركات');
+  XLSX.writeFile(wb,'التحركات الاسبوعية '+($('f-date').value||isoToday())+'.xlsx');
+}
+
+/* ================= قاعدة البيانات ================= */
+function renderDars(){
+  var head=['م','اسم الدار','القرية','صاحب الدار','الهاتف','طلاب','المنطقة','آخر اختبار','الحالة'];
+  if($('dar-tbl')){
+    $('dar-tbl').querySelector('thead').innerHTML='<tr>'+head.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+    $('dar-tbl').querySelector('tbody').innerHTML=S.dars.map(function(d,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(d['اسم الدار'])+'</td><td>'+esc(d['القرية'])+'</td><td>'+esc(d['اسم صاحب الدار'])+'</td><td dir="ltr">'+esc(d['رقم الهاتف'])+'</td><td>'+esc(d['عدد الطلاب'])+'</td><td>'+esc(d['المنطقة'])+'</td><td>'+esc(String(d['آخر تاريخ اختبار']||'').slice(0,10))+'</td><td>'+esc(d['الحالة']||'نشطة')+'</td></tr>';
+    }).join('');
+  }
+}
+function saveDar(){
+  var dar={'اسم الدار':$('d-name').value.trim(),'اسم صاحب الدار':$('d-owner').value.trim(),'رقم الهاتف':$('d-phone').value.trim(),'عدد الطلاب':$('d-students').value,'المنطقة':$('d-region').value,'القرية':$('d-village').value.trim(),'العنوان التفصيلي':$('d-addr').value.trim()};
+  if(!dar['اسم الدار']){ toast('اسم الدار مطلوب','err'); return; }
+  api('saveDar',{token:S.token,dar:dar}).then(function(){ toast('تم حفظ الدار','ok'); $('d-name').value='';$('d-owner').value='';$('d-phone').value='';$('d-students').value='';$('d-village').value='';$('d-addr').value=''; refresh(); }).catch(function(e){ toast(e.message,'err'); });
+}
+/* استيراد */
+var impRows=[];
+function readImportFiles(files){
+  impRows=[];
+  var layout=(S.settings&&S.settings.importLayout)||{startRow:3,ownerName:'B',ownerPhone:'D',village:'G',students:'Q'};
+  var tasks=[].slice.call(files).map(function(f){
+    return f.arrayBuffer().then(function(buf){
+      var wb=XLSX.read(buf,{type:'array'});
+      var ws=wb.Sheets[wb.SheetNames[0]];
+      var rows=[], empties=0;
+      for(var r=layout.startRow; r<layout.startRow+400; r++){
+        var name=ws[layout.ownerName+r], phone=ws[layout.ownerPhone+r], vill=ws[layout.village+r], stu=ws[layout.students+r];
+        var v=function(c){ return c? (c.v!==undefined?c.v:c.w):''; };
+        if(!v(name)&&!v(phone)) continue;
+        if(!v(name)||!v(phone)) empties++;
+        rows.push({row:r,fileName:f.name,ownerName:String(v(name)).trim(),phone:String(v(phone)).trim(),village:String(v(vill)).trim(),students:String(v(stu)).trim()});
+      }
+      return {file:f.name,rows:rows,empties:empties};
+    });
+  });
+  Promise.all(tasks).then(function(res){
+    res.forEach(function(r){ impRows=impRows.concat(r.rows); });
+    var html=res.map(function(r){ return '<div>• '+esc(r.file)+': '+r.rows.length+' دار'+(r.empties?(' — '+r.empties+' صف ناقص'):'')+'</div>'; }).join('');
+    $('imp-report').innerHTML=html+'<div style="margin-top:8px">إجمالي: '+impRows.length+' دار. المعاينة دي قبل الدمج.</div>';
+    modal('معاينة الاستيراد', html+'<div class="hint">الدمج بيحدّث الدور الموجودة بدل ما يكررها (بالمطابقة على رقم الهاتف أولاً ثم الاسم).</div>',[{label:'إلغاء'},{label:'دمج الآن',cls:'ok',fn:function(){ doImport(); }}]);
+  }).catch(function(e){ toast('مش عارف أقرأ الملف: '+e.message,'err'); });
+}
+function doImport(){
+  if(!impRows.length) return;
+  var region=$('d-region').value||myRegion()||regions()[0];
+  var chunks=[], size=20;
+  for(var i=0;i<impRows.length;i+=size) chunks.push(impRows.slice(i,i+size));
+  var added=0,updated=0,rejected=0;
+  chunks.reduce(function(p,ch){
+    return p.then(function(){
+      return api('importDars',{token:S.token,rows:ch,region:region,fileName:ch[0].fileName}).then(function(r){ added+=r.added; updated+=r.updated; rejected+=r.rejected; });
+    });
+  },Promise.resolve()).then(function(){
+    toast('استيراد: مضاف '+added+' / محدث '+updated+' / مرفوض '+rejected,'ok');
+    $('imp-report').innerHTML='<div>تم الدمج — مضاف '+added+'، محدث '+updated+'، مرفوض '+rejected+'</div>';
+    impRows=[]; refresh();
+  }).catch(function(e){ toast(e.message,'err'); });
+}
+
+/* ================= الأرشيف ================= */
+function renderArchive(){
+  if(!$('arch-desc')) return;
+  var days=(S.settings&&S.settings.archiveDays)||14;
+  $('arch-desc').textContent='أي دار ليها آخر اختبار من '+days+' يوم أو أكتر، ومش مجدولة في أي تحرك قادم، بتتنقل للأرشيف تلقائياً'+(S.settings&&S.settings.autoArchive?' (مفعّل)':' (معطّل)')+'.';
+  var arch=S.dars.filter(function(d){ return d['الحالة']==='مؤرشفة'; });
+  $('arch-tbl').querySelector('thead').innerHTML='<tr><th>اسم الدار</th><th>القرية</th><th>المنطقة</th><th>آخر اختبار</th><th>تاريخ الأرشفة</th><th></th></tr>';
+  $('arch-tbl').querySelector('tbody').innerHTML=arch.map(function(d){
+    return '<tr><td>'+esc(d['اسم الدار'])+'</td><td>'+esc(d['القرية'])+'</td><td>'+esc(d['المنطقة'])+'</td><td>'+esc(String(d['آخر تاريخ اختبار']||'').slice(0,10))+'</td><td>'+esc(String(d['تاريخ الأرشفة']||'').slice(0,10))+'</td><td><button class="btn sm ghost" onclick="reactivate(\''+esc(d['المعرف'])+'\')">إعادة تفعيل</button></td></tr>';
+  }).join('');
+}
+function archPreview(){
+  api('archivePreview',{token:S.token}).then(function(r){
+    $('arch-list').innerHTML= r.count? ('هيتنقل '+r.count+' دار:<br>'+r.list.map(function(x){ return '• '+esc(x.name)+' ('+x.days+' يوم)'; }).join('<br>')) : 'مفيش دور جاهزة للنقل دلوقتي.';
+  }).catch(function(e){ toast(e.message,'err'); });
+}
+function reactivate(id){
+  api('reactivateDar',{token:S.token,id:id}).then(function(){ toast('تم إرجاع الدار للنشطة','ok'); refresh(); }).catch(function(e){ toast(e.message,'err'); });
+}
+
+/* ================= المستخدمون ================= */
+function renderUsers(){
+  if(!$('usr-tbl')) return;
+  if(!isAdmin()){ $('usr-tbl').innerHTML=''; return; }
+  $('usr-tbl').querySelector('thead').innerHTML='<tr><th>اسم المستخدم</th><th>الاسم</th><th>الدور</th><th>المنطقة</th><th>الحالة</th><th></th></tr>';
+  $('usr-tbl').querySelector('tbody').innerHTML=(S.users||[]).map(function(u){
+    var roleTxt=u.role==='admin'?'مدير النظام':(u.role==='region'?'مسئول منطقة':'مشاهد');
+    return '<tr><td>'+esc(u.username)+'</td><td>'+esc(u.name)+'</td><td>'+roleTxt+'</td><td>'+esc(u.region||'—')+'</td><td>'+esc(u.status)+'</td><td><button class="btn sm ghost" onclick="toggleUser(\''+esc(u.id)+'\',\''+esc(u.status)+'\')">'+(u.status==='نشط'?'إيقاف':'تفعيل')+'</button></td></tr>';
+  }).join('');
+}
+function saveUser(){
+  var u={'اسم المستخدم':$('u-user').value.trim(),'الاسم':$('u-name').value.trim(),'الدور':$('u-role').value,'المنطقة':$('u-region').value};
+  var p=$('u-pass').value;
+  if(!u['اسم المستخدم']||!u['الاسم']){ toast('اسم المستخدم والاسم مطلوبين','err'); return; }
+  if(p && p.length<8){ toast('كلمة المرور لازم 8 خانات على الأقل','err'); return; }
+  api('saveUser',{token:S.token,user:u,password:p}).then(function(){ toast('تم حفظ الحساب','ok'); $('u-pass').value=''; $('u-msg').textContent='الحساب بيتطلب تغيير كلمة المرور عند أول دخول.'; refresh(); }).catch(function(e){ toast(e.message,'err'); });
+}
+function toggleUser(id,status){
+  api('setUserStatus',{token:S.token,id:id,status:status==='نشط'?'موقوف':'نشط'}).then(function(){ refresh(); }).catch(function(e){ toast(e.message,'err'); });
+}
+
+/* ================= الإعدادات والنسخ ================= */
+function backupJSON(){
+  api('backup',{token:S.token}).then(function(d){
+    var blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='نسخة احتياطية '+isoToday()+'.json'; a.click();
+  }).catch(function(e){ toast(e.message,'err'); });
+}
+function showAudit(){
+  api('state',{token:S.token}).then(function(d){
+    S.audit=d.audit||[];
+    $('audit-box').innerHTML=(S.audit.slice(-20).reverse()).map(function(a){ return '<div>• '+esc(a['الوقت'])+' — '+esc(a['المستخدم'])+': '+esc(a['العملية'])+' '+esc(a['التفاصيل'])+'</div>'; }).join('')||'مفيش سجل';
+  }).catch(function(e){ toast(e.message,'err'); });
+}
+
+/* ================= الأحداث والتشغيل ================= */
+function bind(){
+  $('li-btn').onclick=login;
+  $('li-pass').onkeydown=function(e){ if(e.key==='Enter') login(); };
+  $('cp-btn').onclick=changePass;
+  $('btn-logout').onclick=logout;
+  $('tabs').onclick=function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    [].forEach.call(this.children,function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    ['add','table','data','archive','users','settings'].forEach(function(t){ $('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab); });
+    if(b.dataset.tab==='table') renderTable();
+  };
+  $('mv-date').onchange=syncDateFields;
+  $('mv-region').onchange=function(){ renderForm(); };
+  $('mv-village').onchange=renderDarSelect;
+  $('mv-tester').onchange=onTesterChange;
+  $('mv-dar').onchange=onDarChange;
+  $('mv-save').onclick=function(){ saveMovement(false); };
+  $('mv-wa').onclick=whatsappLink;
+  $('f-date').onchange=renderTable; $('f-q').oninput=renderTable;
+  $('f-clear').onclick=function(){ $('f-date').value=''; $('f-q').value=''; renderTable(); };
+  $('btn-print').onclick=function(){ window.print(); };
+  $('btn-export').onclick=exportExcel;
+  $('d-save').onclick=saveDar;
+  $('imp-files').onchange=function(){ if(this.files.length) readImportFiles(this.files); };
+  $('arch-preview').onclick=archPreview;
+  $('u-save').onclick=saveUser;
+  $('btn-sync').onclick=function(){ refresh().then(flushQueue).then(refresh).then(function(){ toast('تمت المزامنة','ok'); }).catch(function(){ toast('لسه مفيش نت','warn'); }); };
+  $('btn-backup').onclick=backupJSON;
+  $('btn-audit').onclick=showAudit;
+  $('set-endpoint-save').onclick=function(){ store(LS.ep,$('set-endpoint').value.trim()); toast('تم حفظ الرابط','ok'); };
+  window.addEventListener('online',function(){ setOnline(true); flushQueue().then(function(){ refresh().catch(function(){}); }); });
+  window.addEventListener('offline',function(){ setOnline(false); });
+}
+function boot(){
+  bind();
+  var sess=load(LS.sess,null);
+  if(sess&&sess.token){ S.token=sess.token; S.user=sess.user; restoreCache(); show('app'); renderAll(); setOnline(navigator.onLine); refresh().then(function(){ return flushQueue(); }).then(refresh).catch(function(){ toast('شغال أوفلاين','warn'); }); }
+  else show('scr-login');
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+}
+document.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
