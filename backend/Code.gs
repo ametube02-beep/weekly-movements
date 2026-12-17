@@ -53,7 +53,7 @@ function sign_(payloadB64) {
     .map(function (b) { var v = (b < 0 ? b + 256 : b).toString(16); return v.length === 1 ? '0' + v : v; }).join('');
 }
 function makeToken_(u) {
-  var payload = { u: u.id, n: u.username, r: u.role, g: u.region || '', e: Date.now() + 1000 * 60 * 60 * 24 * 14 };
+  var payload = { u: String(u['المعرف']), n: String(u['اسم المستخدم']), r: String(u['الدور']), g: String(u['المنطقة'] || ''), e: Date.now() + 1000 * 60 * 60 * 24 * 14 };
   var b64 = Utilities.base64EncodeWebSafe(JSON.stringify(payload));
   return b64 + '.' + sign_(b64);
 }
