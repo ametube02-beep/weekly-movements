@@ -738,7 +738,11 @@ function bind(){
   $('btn-sync').onclick=function(){ refresh().then(flushQueue).then(refresh).then(function(){ toast('تمت المزامنة','ok'); }).catch(function(){ toast('لسه مفيش نت','warn'); }); };
   $('btn-backup').onclick=backupJSON;
   $('btn-audit').onclick=showAudit;
-  $('set-endpoint-save').onclick=function(){ store(LS.ep,$('set-endpoint').value.trim()); toast('تم حفظ الرابط','ok'); };
+  $('set-endpoint-save').onclick=function(){
+    var v=$('set-endpoint').value.trim();
+    if(v && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(v)){ toast('الرابط مش صحيح — لازم يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec','err'); return; }
+    store(LS.ep,v); toast('تم حفظ الرابط','ok');
+  };
   window.addEventListener('online',function(){ setOnline(true); flushQueue().then(function(){ refresh().catch(function(){}); }); });
   window.addEventListener('offline',function(){ setOnline(false); });
 }
