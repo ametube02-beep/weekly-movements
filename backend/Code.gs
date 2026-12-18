@@ -266,6 +266,14 @@ function changePassword_(d) {
 }
 
 /* ============ movements ============ */
+function assertRegion_(user, region) {
+  if (String(user['الدور']) === 'admin') return;
+  var mine = String(user['المنطقة'] || '');
+  if (region && String(region).trim() && String(region).trim() !== mine) {
+    throw new Error('مش مسموح تتعامل مع منطقة تانية — انت مسئول ' + (mine || 'منطقة غير محددة'));
+  }
+}
+
 function weekKey_(dateStr) {
   var d = new Date(dateStr + 'T00:00:00Z');
   if (isNaN(d.getTime())) return '';
@@ -298,7 +306,9 @@ function findConflicts_(mv, list) {
   return out;
 }
 function saveMovement_(d, user) {
+  requireRole_(user, ['admin', 'region']);
   var mv = d.movement || {};
+  assertRegion_(user, mv['المنطقة']);
   if (!mv['التاريخ']) throw new Error('اختار التاريخ');
   if (!mv['المختبر']) throw new Error('اختار المختبر');
   if (!mv['الدار']) throw new Error('اختار الدار');
@@ -369,6 +379,7 @@ function saveDar_(d, user) {
   var dar = d.dar || {};
   if (!dar['اسم الدار']) throw new Error('اسم الدار مطلوب');
   if (!dar['المنطقة']) throw new Error('المنطقة مطلوبة');
+  assertRegion_(user, dar['المنطقة']);
   if (user['الدور'] !== 'admin') { requireRole_(user, ['admin', 'region']); dar['المنطقة'] = user['المنطقة']; }
   if (dar['المعرف']) {
     var rec = findById_('dar', dar['المعرف']);
@@ -505,9 +516,11 @@ function setUserStatus_(d, user) {
   return { ok: true };
 }
 function saveTester_(d, user) {
+  requireRole_(user, ['admin', 'region']);
   var t = d.tester || {};
   if (!t['الاسم']) throw new Error('اسم المختبر مطلوب');
   if (!t['رقم الهاتف']) throw new Error('رقم هاتف المختبر مطلوب');
+  assertRegion_(user, t['المنطقة']);
   if (user['الدور'] !== 'admin') t['المنطقة'] = user['المنطقة'];
   if (!t['المنطقة']) throw new Error('المنطقة مطلوبة');
   if (t['المعرف']) {
@@ -533,6 +546,10 @@ function deleteTester_(d, user) {
 function importDars_(d, user) {
   if (['admin', 'region'].indexOf(String(user['الدور'])) < 0) throw new Error('مالكش صلاحية');
   var rows = d.rows || [];
+  assertRegion_(user, d.region);
+  if (user['الدور'] !== 'admin') {
+    for (var ri = 0; ri < rows.length; ri++) { assertRegion_(user, rows[ri].region); }
+  }
   var report = { added: 0, updated: 0, rejected: 0, rejectedRows: [], fileName: d.fileName || '' };
   var dars = readAll_('dar');
   rows.forEach(function (r) {
