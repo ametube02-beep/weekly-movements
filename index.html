@@ -359,7 +359,10 @@ function pendingCount(){ return S.queue.length; }
 
 function refresh(){
   return api('state',{token:S.token}).then(function(d){ applyState(d); setOnline(true); return d; })
-    .catch(function(e){ setOnline(false); throw e; });
+    .catch(function(e){
+      if(/الجلسة انتهت|سجل الدخول/.test(e.message||'')){ toast('انتهت الجلسة — سجل الدخول تاني','err'); logout(); throw e; }
+      setOnline(false); throw e;
+    });
 }
 function flushQueue(){
   if(!S.queue.length) return Promise.resolve();
@@ -426,7 +429,12 @@ function startApp(){
   restoreCache(); renderAll(); setOnline(navigator.onLine);
   refresh().then(function(){ return flushQueue(); }).then(function(){ refresh(); }).catch(function(){ toast('شغال أوفلاين — البيانات المحفوظة محلياً','warn'); });
 }
-function logout(){ S.token=''; S.user=null; store(LS.sess,null); show('scr-login'); }
+function logout(){
+  S.token=''; S.user=null;
+  store(LS.sess,null); store(LS.cache,null);
+  S.movs=[]; S.dars=[]; S.testers=[]; S.users=[]; S.audit=[];
+  closeModal(); show('scr-login');
+}
 </script>
 
 <script>
